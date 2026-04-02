@@ -1,0 +1,32 @@
+# HFAN default hyperparameters (best configuration from exp5_combined)
+
+# Data
+num_classes: 3
+batch_size: 8
+n_folds: 5
+seed: 42
+
+# Training
+num_epochs: 200
+patience: 50
+lr: 3.0e-5
+
+# Model
+backbone: resnet18_imagenet   # options: resnet18_imagenet | resnet50_radimagenet | dinov2_vits14 | dinov2_vitb14
+z_dim: 256
+num_patho_classes: 2
+patho_missing_value: -1
+
+# Pathology-guided supervision (Module C)
+lambda_orth: 0.01
+lambda_cc: 0.02
+
+# Residual Synthetic Generation (Module B)
+use_rsg: 1
+use_ce_weight: 1
+head_class: 0              # HR+/HER2- (majority class index)
+rsg_gamma: 1.5
+rsg_lambda: 1.0
+rsg_start_epoch: 30        # warm-up before RSG activates
+rsg_syn_per_tail: 2
+rsg_center_momentum: 0.9
